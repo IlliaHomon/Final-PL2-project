@@ -27,4 +27,21 @@ public class Group extends Component {
             child.Print(level + 1);
         }
     }
+
+    public Group findGroup(String targetName) {
+        if (this.name.equalsIgnoreCase(targetName)) {
+            return this;
+        }
+
+        for (Component child : children) {
+            if (child instanceof Group) {
+                Group found = ((Group) child).findGroup(targetName);
+                if (found != null) {
+                    return found;
+                }
+            }
+        }
+
+        return null;
+    }
 }
